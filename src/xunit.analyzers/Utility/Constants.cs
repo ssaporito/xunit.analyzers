@@ -192,4 +192,12 @@ public static class Constants
 			public const string TheoryDataRow_V3 = "Xunit.TheoryDataRow";
 		}
 	}
+
+	/// <summary>
+	/// Method names from xUnit interfaces that may be used by analyzers
+	/// </summary>
+	public static class MethodImplementations
+	{
+		public const string InitializeAsync = "InitializeAsync";
+	}
 }
