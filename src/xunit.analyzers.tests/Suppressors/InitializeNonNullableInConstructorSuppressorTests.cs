@@ -1,4 +1,3 @@
-#if NET8_0_OR_GREATER
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Testing;
@@ -268,10 +267,10 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 public ValueTask InitializeAsync()
                 {
                     _myField = "initialized";
-                    return ValueTask.CompletedTask;
+                    return default;
                 }
 
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("field", "_myField").WithIsSuppressed(true);
@@ -290,8 +289,8 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
             public class TestClass : IAsyncLifetime
             {
                 private string {|#0:_myField|};
-                public ValueTask InitializeAsync() => ValueTask.CompletedTask;
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask InitializeAsync() => default;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("field", "_myField").WithIsSuppressed(false);
@@ -314,10 +313,10 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 public ValueTask InitializeAsync()
                 {
                     _myField = "initialized";
-                    return ValueTask.CompletedTask;
+                    return default;
                 }
 
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("field", "_myField").WithIsSuppressed(true);
@@ -337,8 +336,8 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
             {
                 private string _myField;
                 public {|#0:TestClass|}() {}
-                public ValueTask InitializeAsync() => ValueTask.CompletedTask;
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask InitializeAsync() => default;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("field", "_myField").WithIsSuppressed(false);
@@ -361,10 +360,10 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 public ValueTask InitializeAsync()
                 {
                     MyProperty = "initialized";
-                    return ValueTask.CompletedTask;
+                    return default;
                 }
 
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 
@@ -384,8 +383,8 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
             {
                 public string MyProperty { get; set; }
                 public {|#0:TestClass|}() {}
-                public ValueTask InitializeAsync() => ValueTask.CompletedTask;
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask InitializeAsync() => default;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 
@@ -407,10 +406,10 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 public ValueTask InitializeAsync()
                 {
                     _myField = "initialized";
-                    return ValueTask.CompletedTask;
+                    return default;
                 }
 
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("field", "_myField").WithIsSuppressed(false);
@@ -432,7 +431,7 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 public ValueTask InitializeAsync()
                 {
                     A();
-                    return ValueTask.CompletedTask;
+                    return default;
                 }
 
                 private void A()
@@ -444,7 +443,7 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 {
                     _myField = "initialized";
                 }
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("field", "_myField").WithIsSuppressed(true);
@@ -466,7 +465,7 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 public ValueTask InitializeAsync()
                 {
                     A();
-                    return ValueTask.CompletedTask;
+                    return default;
                 }
 
                 private void A()
@@ -478,7 +477,7 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
                 {
                     MyProperty = "initialized";
                 }
-                public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+                public ValueTask DisposeAsync() => default;
             }
             """;
 		var expected = DiagnosticResult.CompilerError(CS8618).WithLocation(0).WithOptions(DiagnosticOptions.IgnoreAdditionalLocations).WithArguments("property", "MyProperty").WithIsSuppressed(true);
@@ -486,4 +485,3 @@ public sealed class InitializeNonNullableInConstructorSuppressorTests
 		await Verify.VerifyWarningSuppressorV3(LanguageVersion.CSharp8, [code], [CS8618], expected);
 	}
 }
-#endif
